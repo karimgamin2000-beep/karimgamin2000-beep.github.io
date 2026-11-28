@@ -1,5 +1,5 @@
 ---
-import { formatDate, type Post } from '../lib/posts';
+import { estimateReadingTime, formatDate, type Post } from '../lib/posts';
 
 interface Props {
   post: Post;
@@ -7,6 +7,7 @@ interface Props {
 
 const { post } = Astro.props;
 const { title, description, pubDate, lang, category, tags } = post.data;
+const readingTime = estimateReadingTime(post.body);
 const searchBlob = `${title} ${description} ${category} ${tags.join(' ')}`.toLowerCase();
 const categoryLabel = category === 'ai' ? 'AI' : 'Tools';
 ---
@@ -29,12 +30,17 @@ const categoryLabel = category === 'ai' ? 'AI' : 'Tools';
       {description}
     </p>
 
-    <div class="mt-2.5 flex items-center gap-2 text-xs text-[var(--text-muted)]/80">
+    <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]/80">
       <time datetime={pubDate.toISOString()} class="tabular-nums">
         {formatDate(pubDate, lang)}
       </time>
       <span aria-hidden="true">&bull;</span>
+      <span class="tabular-nums">{readingTime} min</span>
+      <span aria-hidden="true">&bull;</span>
       <span>{categoryLabel}</span>
+      <span class="px-1.5 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-muted)]">
+        {lang}
+      </span>
     </div>
   </a>
 </article>

@@ -146,7 +146,7 @@ const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags))].sort();
 <script is:inline>
   (function () {
     const params = new URLSearchParams(window.location.search);
-    let activeLang = 'all';
+    let activeLang = params.get('lang') || localStorage.getItem('kak_lang') || 'en';
     let activeCategory = params.get('category') || 'all';
     let activeTag = 'all';
     let query = '';
@@ -199,11 +199,22 @@ const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags))].sort();
       emptyFilter?.classList.toggle('hidden', visible > 0);
     }
 
-    // Sync initial URL category pill highlight
+    // Sync initial URL category & language pill highlight
+    langBtns.forEach((b) => {
+      setBtnActive(b, (b.getAttribute('data-post-lang') || 'all') === activeLang);
+    });
     catBtns.forEach((b) => {
       setBtnActive(b, (b.getAttribute('data-cat-btn') || 'all') === activeCategory);
     });
     applyAll();
+
+    window.addEventListener('kak:langchange', (e) => {
+      activeLang = e.detail?.lang || 'en';
+      langBtns.forEach((b) => {
+        setBtnActive(b, (b.getAttribute('data-post-lang') || 'all') === activeLang);
+      });
+      applyAll();
+    });
 
     langBtns.forEach((btn) => {
       btn.addEventListener('click', () => {

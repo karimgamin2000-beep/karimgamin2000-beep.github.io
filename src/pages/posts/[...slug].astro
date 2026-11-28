@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GiscusComments from '../../components/GiscusComments.astro';
 import { estimateReadingTime, formatDate } from '../../lib/posts';
+import { SITE_CONFIG } from '../../config/site';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
@@ -24,9 +25,58 @@ const { Content, headings } = await render(post);
 const readingTime = estimateReadingTime(post.body);
 const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const { title, description, pubDate, updatedDate, lang, tags, translationSlug } = post.data;
+
+const canonicalUrl = new URL(`/posts/${post.id}/`, Astro.site).toString();
+const ogImageUrl = new URL(`/og/${post.id}.png`, Astro.site).toString();
+const alternates = [
+  { hreflang: lang, href: canonicalUrl },
+  ...(translationSlug
+    ? [
+        {
+          hreflang: lang === 'en' ? 'fr' : 'en',
+          href: new URL(`/posts/${translationSlug}/`, Astro.site).toString(),
+        },
+      ]
+    : []),
+];
+
+const blogPostingJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: pubDate.toISOString(),
+  ...(updatedDate ? { dateModified: updatedDate.toISOString() } : {}),
+  inLanguage: lang,
+  keywords: tags.join(', '),
+  image: ogImageUrl,
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonicalUrl,
+  },
+  author: {
+    '@type': 'Person',
+    name: SITE_CONFIG.author,
+    url: new URL('/about/', Astro.site).toString(),
+  },
+  publisher: {
+    '@type': 'Person',
+    name: SITE_CONFIG.author,
+  },
+};
+
+const shareXUrl = `https://x.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(canonicalUrl)}`;
+const shareLinkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonicalUrl)}`;
 ---
 
-<BaseLayout title={`${title} — KAK`} description={description} ogType="article" ogImage={`/og/${post.id}.png`}>
+<BaseLayout
+  title={`${title} — KAK`}
+  description={description}
+  ogType="article"
+  ogImage={`/og/${post.id}.png`}
+  jsonLd={blogPostingJsonLd}
+  alternates={alternates}
+>
   <!-- Reading progress bar -->
   <div
     id="reading-progress"
@@ -130,6 +180,43 @@ const { title, description, pubDate, updatedDate, lang, tags, translationSlug } 
     <div class="prose">
       <Content />
     </div>
+
+    <!-- Share & Copy Link -->
+    <div class="mt-10 pt-6 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
+      <span
+        class="text-xs font-mono text-[var(--text-muted)]"
+        data-i18n-fr="Partager cet article"
+        data-i18n-en="Share this article"
+      >
+        {lang === 'fr' ? 'Partager cet article' : 'Share this article'}
+      </span>
+      <div class="flex items-center gap-2">
+        <a
+          href={shareXUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] text-xs font-mono text-[var(--text)] hover:border-[var(--border-strong)] transition-colors"
+        >
+          X
+        </a>
+        <a
+          href={shareLinkedInUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] text-xs font-mono text-[var(--text)] hover:border-[var(--border-strong)] transition-colors"
+        >
+          LinkedIn
+        </a>
+        <button
+          type="button"
+          id="copy-article-link"
+          data-url={canonicalUrl}
+          class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] text-xs font-mono text-[var(--text)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+        >
+          {lang === 'fr' ? 'Copier le lien' : 'Copy link'}
+        </button>
+      </div>
+    </div>
   </article>
 
   {
@@ -196,5 +283,16 @@ const { title, description, pubDate, updatedDate, lang, tags, translationSlug } 
       }, 1500);
     });
     pre.appendChild(button);
+  });
+
+  const copyLinkBtn = document.getElementById('copy-article-link');
+  copyLinkBtn?.addEventListener('click', async () => {
+    const url = copyLinkBtn.getAttribute('data-url') || window.location.href;
+    await navigator.clipboard.writeText(url);
+    const original = copyLinkBtn.textContent;
+    copyLinkBtn.textContent = 'Copied!';
+    setTimeout(() => {
+      copyLinkBtn.textContent = original;
+    }, 1500);
   });
 </script>

@@ -6,8 +6,8 @@ const allPosts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 
-const lastArticles = allPosts.slice(0, 3);
-const popularArticles = allPosts.filter((p) => p.data.popular || p.data.featured).slice(0, 3);
+const lastArticles = allPosts;
+const popularArticles = allPosts.filter((p) => p.data.popular || p.data.featured);
 ---
 
 <header class="sticky top-0 z-40 w-full bg-[var(--bg)]/85 backdrop-blur-md border-b border-[var(--border)]/50">
@@ -213,9 +213,9 @@ const popularArticles = allPosts.filter((p) => p.data.popular || p.data.featured
           </p>
           {
             lastArticles.length > 0 ? (
-              <ul class="space-y-2">
+              <ul id="explorer-last-list" class="space-y-2">
                 {lastArticles.map((post) => (
-                  <li>
+                  <li data-explorer-post={post.data.lang}>
                     <a
                       href={`/posts/${post.id}/`}
                       class="group flex items-center gap-2 text-sm text-[var(--text)] hover:text-[var(--text-muted)] transition-colors"
@@ -244,9 +244,9 @@ const popularArticles = allPosts.filter((p) => p.data.popular || p.data.featured
           </p>
           {
             popularArticles.length > 0 ? (
-              <ul class="space-y-2">
+              <ul id="explorer-popular-list" class="space-y-2">
                 {popularArticles.map((post) => (
-                  <li>
+                  <li data-explorer-post={post.data.lang}>
                     <a
                       href={`/posts/${post.id}/`}
                       class="group flex items-center gap-2 text-sm text-[var(--text)] hover:text-[var(--text-muted)] transition-colors"
@@ -346,6 +346,25 @@ const popularArticles = allPosts.filter((p) => p.data.popular || p.data.featured
       const html = document.documentElement;
       const isDark = html.classList.toggle('dark');
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    function filterExplorerByLang(lang) {
+      ['explorer-last-list', 'explorer-popular-list'].forEach((id) => {
+        const list = document.getElementById(id);
+        if (!list) return;
+        let shown = 0;
+        list.querySelectorAll('[data-explorer-post]').forEach((item) => {
+          const match = item.getAttribute('data-explorer-post') === lang;
+          const visible = match && shown < 3;
+          item.classList.toggle('hidden', !visible);
+          if (visible) shown++;
+        });
+      });
+    }
+
+    filterExplorerByLang(localStorage.getItem('kak_lang') || 'en');
+    window.addEventListener('kak:langchange', (e) => {
+      filterExplorerByLang(e.detail?.lang || 'en');
     });
   })();
 </script>

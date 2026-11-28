@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://karimgamin2000-beep.github.io/sitemap-index.xml

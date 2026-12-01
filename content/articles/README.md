@@ -1,0 +1,9 @@
+# Articles du blog (FR)
+
+Répertoire centralisant l'ensemble des articles du blog avec leur contenu en français et leur date de publication.
+
+| # | Date de publication | Titre | Fichier |
+|---|---|---|---|
+| 1 | 2026-11-24 | Qu'est-ce qu'une Software Factory IA ? Architecture, chiffres réels et pourquoi on ne peut pas l'acheter | [2026-11-24-quest-ce-quune-software-factory-ia.md](./2026-11-24-quest-ce-quune-software-factory-ia.md) |
+| 2 | 2026-11-28 | Surmonter les défis liés à l'adoption des usines logicielles : concevoir l'usine plutôt que travailler à la chaîne | [2026-11-28-surmonter-defis-adoption-software-factory.md](./2026-11-28-surmonter-defis-adoption-software-factory.md) |
+| 3 | 2026-12-01 | Les revues de code ne suffisent plus : pourquoi la relecture ligne par ligne meurt avec l'IA (et ce qui la remplace) | [2026-12-01-les-revues-de-code-ne-suffisent-plus.md](./2026-12-01-les-revues-de-code-ne-suffisent-plus.md) |

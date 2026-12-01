@@ -11,8 +11,9 @@
 
 ---
 
-## 2. Ton & Voix (« Franco et direct »)
+## 2. Ton & Voix (« Direct et qualitatif »)
 - **Aller droit au but** : poser la thèse ou le constat dès les premières lignes. Pas d'introduction molle ni de « Dans le monde en constante évolution de la tech… ».
+- **Texte étoffé mais maîtrisé** : viser un texte suffisamment long et développé pour apporter de la vraie valeur et de la qualité, sans jamais rallonger artificiellement.
 - **Zéro blabla inutile** : chaque paragraphe doit apporter une idée, un fait, un exemple ou une règle actionnable. Couper tout remplissage.
 - **Phrases nettes et percutantes** : privilégier les phrases courtes ou moyennes, actives, assumées.
 - **Pas de name-dropping répétitif** : ne pas citer un auteur à chaque paragraphe (« X dit que… », « Y explique que… »). S'approprier les idées dans le corps du texte, et regrouper les références proprement dans une section `### Sources` en fin d'article (ou une mention sobre et ponctuelle si nécessaire).
@@ -43,3 +44,5 @@
    - Pousser sur `main` pour déclencher le déploiement GitHub Pages (`.github/workflows/deploy.yml`).
 3. **Promotion réseaux (LinkedIn & X)** :
    - Rédiger en français, dans le même ton direct, avec le lien vers l'article publié sur `https://karimgamin2000-beep.github.io/posts/<slug-fr>/`.
+   - **LinkedIn** : un post structuré, direct, prêt à publier.
+   - **X / Twitter** : privilégier un **thread** (plusieurs tweets à la suite, aérés et percutants) plutôt qu'un tweet unique tassé, dès que le sujet le mérite.

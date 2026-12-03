@@ -37,9 +37,9 @@ Dans mon nouvel article, je détaille les 3 pièges à éviter et les 4 règles 
 ## X / Twitter — Thread (FR)
 
 **1/5**
-Un seul prompt → une PR complète avec 23 tests verts et des captures d'écran, sans toucher au clavier.
+Un seul prompt → une PR avec 23 tests verts et des captures, sans toucher au clavier.
 
-La promesse des Software Factories fait rêver. Mais mal pilotée, elle fabrique surtout des développeurs qui ne savent plus ouvrir le capot.
+La promesse des Software Factories fait rêver. Mais mal pilotée, elle fabrique surtout des devs qui ne savent plus ouvrir le capot.
 
 Voici les 3 pièges à éviter 🧵👇
 
@@ -65,9 +65,9 @@ Planification + génération + tests + revue + captures = une facture astronomiq
 Monter une usine multi-agents pour une petite app ou un MVP, c'est sortir une chaîne industrielle pour assembler un tabouret.
 
 **5/5**
-La règle simple : une Software Factory amplifie un ingénieur qui comprend son système, elle ne le remplace pas.
+Une Software Factory amplifie un ingénieur qui comprend son système, elle ne le remplace pas.
 
-C'est exactement l'approche de **a software factory** (https://a-software-factory.vercel.app) : architecture explicite, zéro boîte noire.
+C'est l'approche de a software factory (https://a-software-factory.vercel.app) : architecture explicite, zéro boîte noire.
 
-Les 4 garde-fous complets dans l'article :
+L'article complet :
 https://karimgamin2000-beep.github.io/posts/usines-de-logiciel-piege-boite-noire/

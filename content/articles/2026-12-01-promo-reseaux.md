@@ -55,7 +55,7 @@ Le projet a livré une réécriture majeure de Zig vers Rust avec l'aide de l'IA
 - compilateur strict
 
 **4/6**
-La nouvelle règle de confiance :
+La nouvelle règle :
 
 Vous ne faites pas confiance au code de l'IA parce que vous lisez chaque ligne.
 Vous lui faites confiance parce que vous avez des moyens fiables de savoir quand il se trompe.
@@ -63,11 +63,11 @@ Vous lui faites confiance parce que vous avez des moyens fiables de savoir quand
 Quand un contrôle échoue, l'agent exploite l'erreur et se corrige seul.
 
 **5/6**
-Un agent optimise pour fermer un ticket, pas pour préserver votre architecture dans 2 ans.
+Un agent optimise pour fermer un ticket, pas pour votre architecture dans 2 ans.
 
 Notre boulot change :
-→ Déléguer la vérification sémantique aux machines (tests, types, linters, vérification adversariale)
-→ Remonter l'humain en amont sur l'intention, les critères d'acceptation et les permissions
+- Déléguer la vérification aux machines (tests, types, linters, agents adversariaux)
+- Remonter l'humain en amont sur l'intention, les critères et les permissions
 
 **6/6**
 Nous n'allons pas surpasser les machines en lecture.

@@ -6,16 +6,17 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { title, description, pubDate, lang, category, tags } = post.data;
+const { title, description, pubDate, lang, category, categories, tags } = post.data;
+const allCategories = categories?.length ? categories : [category];
 const readingTime = estimateReadingTime(post.body);
-const searchBlob = `${title} ${description} ${category} ${tags.join(' ')}`.toLowerCase();
-const categoryLabel = category === 'ai' ? 'AI' : 'Tools';
+const searchBlob = `${title} ${description} ${allCategories.join(' ')} ${tags.join(' ')}`.toLowerCase();
+const categoryLabel = allCategories.map((c) => (c === 'ai' ? 'AI' : 'Tools')).join(' / ');
 ---
 
 <article
   data-post-card
   data-lang={lang}
-  data-category={category}
+  data-category={allCategories.join(',')}
   data-tags={tags.join(',')}
   data-date={pubDate.valueOf()}
   data-search={searchBlob}

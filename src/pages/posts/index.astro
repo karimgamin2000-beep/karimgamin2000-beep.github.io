@@ -182,12 +182,12 @@ const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags))].sort();
       let visible = 0;
       cards.forEach((card) => {
         const cLang = card.getAttribute('data-lang');
-        const cCat = card.getAttribute('data-category');
+        const cCats = (card.getAttribute('data-category') || '').split(',').filter(Boolean);
         const cTags = (card.getAttribute('data-tags') || '').split(',').filter(Boolean);
         const blob = card.getAttribute('data-search') || '';
 
         const matchLang = activeLang === 'all' || cLang === activeLang;
-        const matchCat = activeCategory === 'all' || cCat === activeCategory;
+        const matchCat = activeCategory === 'all' || cCats.includes(activeCategory);
         const matchTag = activeTag === 'all' || cTags.includes(activeTag);
         const matchQuery = !query || blob.includes(query);
 

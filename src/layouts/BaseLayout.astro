@@ -37,7 +37,8 @@ const defaultJsonLd =
     ? {
         '@context': 'https://schema.org',
         '@type': 'WebSite',
-        name: SITE_CONFIG.brand,
+        name: 'Blog de Karim',
+        alternateName: SITE_CONFIG.brand,
         url: Astro.site?.toString(),
         description,
         author: {
@@ -69,6 +70,7 @@ const structuredData = jsonLd ?? defaultJsonLd;
 
     <!-- Open Graph -->
     <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Blog de Karim" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

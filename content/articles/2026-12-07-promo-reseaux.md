@@ -59,7 +59,7 @@ Créez un dépôt public nommé exactement comme votre pseudo GitHub et cochez "
 Répondez simplement à 4 questions :
 - Qui êtes-vous ?
 - Vos 2-3 projets phares ?
-- Ce que vous apprenez / construisez en ce moment ?
+- Ce que vous apprenez ou construisez ?
 - Vos liens de contact.
 
 **5/5**

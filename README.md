@@ -18,7 +18,7 @@ Blog technique bilingue (**FR / EN**) de **Konaté Abdoul Karim** (Computer Scie
 
 - **Stack** : Astro, Tailwind CSS v4 et Markdown / MDX (`src/content/posts/`), déployé automatiquement sur GitHub Pages via GitHub Actions.
 - **Bilingue FR / EN** : articles liés par `translationSlug` avec filtrage par langue, recherche, tri et multi-catégories (`ai` / `tools`).
-- **Découvrabilité & SEO** : cartes Open Graph dynamiques (`/og/*.png`), flux [RSS](/rss.xml), sitemap automatique et index pour LLMs ([llms.txt](/llms.txt) & [llms-full.txt](/llms-full.txt)).
+- **Découvrabilité & SEO** : cartes Open Graph dynamiques (`/og/*.png`), flux [RSS](https://karimgamin2000-beep.github.io/rss.xml), sitemap automatique et index pour LLMs ([llms.txt](https://karimgamin2000-beep.github.io/llms.txt) & [llms-full.txt](https://karimgamin2000-beep.github.io/llms-full.txt)).
 - **Communauté & Mesure** : commentaires Giscus (GitHub Discussions) et analytics GoatCounter sans cookies.
 - **Administration** : interface `/admin/` pour éditer et publier directement depuis le navigateur.
 

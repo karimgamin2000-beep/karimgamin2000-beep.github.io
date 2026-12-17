@@ -30,7 +30,7 @@ export const GET: APIRoute = async ({ site }) => {
     }
     sections.push(`Summary: ${post.data.description}`);
     sections.push('');
-    sections.push(post.body.trim());
+    sections.push((post.body ?? '').trim());
     sections.push('');
     sections.push('---');
     sections.push('');

@@ -15,5 +15,8 @@
     "@tailwindcss/vite": "^4.1.0",
     "astro": "^7.4.14",
     "tailwindcss": "^4.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
   }
 }

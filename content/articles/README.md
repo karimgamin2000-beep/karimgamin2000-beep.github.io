@@ -10,3 +10,4 @@ Répertoire centralisant l'ensemble des articles du blog avec leur contenu en fr
 | 4 | 2026-12-03 | Les usines de logiciel vont-elles créer des développeurs qui ne savent plus coder ? | [2026-12-03-software-factory-piege-boite-noire.md](./2026-12-03-software-factory-piege-boite-noire.md) |
 | 5 | 2026-12-05 | Pourquoi je préfère Google Antigravity à Claude Code, Codex, Grok Build ou Devin | [2026-12-05-pourquoi-antigravity-harnais-ia.md](./2026-12-05-pourquoi-antigravity-harnais-ia.md) |
 | 6 | 2026-12-07 | Comment faire ressortir votre profil GitHub : le guide concret en 5 étapes | [2026-12-07-faire-ressortir-profil-github.md](./2026-12-07-faire-ressortir-profil-github.md) |
+| 7 | 2026-12-23 | Le mur des tokens, des coûts et de la fiabilité : pourquoi l'architecture du harnais bat le changement de modèle | [2026-12-23-mur-tokens-couts-fiabilite-architecture-harnais-ia.md](./2026-12-23-mur-tokens-couts-fiabilite-architecture-harnais-ia.md) |

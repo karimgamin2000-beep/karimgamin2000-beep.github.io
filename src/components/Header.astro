@@ -321,6 +321,12 @@ const popularArticles = allPosts.filter((p) => p.data.popular || p.data.featured
     document.querySelectorAll('[data-lang-option]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const lang = btn.getAttribute('data-lang-option') || 'fr';
+        const postI18n = window.__kakPostI18n;
+        if (postI18n && postI18n.lang !== lang && postI18n.translationUrl) {
+          localStorage.setItem('kak_lang', lang);
+          window.location.href = postI18n.translationUrl;
+          return;
+        }
         if (window.applySiteLang) window.applySiteLang(lang);
         closeLang();
       });

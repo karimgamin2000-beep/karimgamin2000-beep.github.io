@@ -10,7 +10,12 @@ const { title, description, pubDate, lang, category, categories, tags } = post.d
 const allCategories = categories?.length ? categories : [category];
 const readingTime = estimateReadingTime(post.body);
 const searchBlob = `${title} ${description} ${allCategories.join(' ')} ${tags.join(' ')}`.toLowerCase();
-const categoryLabel = allCategories.map((c) => (c === 'ai' ? 'AI' : 'Tools')).join(' / ');
+const categoryLabelMap: Record<string, string> = {
+  ai: 'AI',
+  tools: 'Tools',
+  developpement: lang === 'fr' ? 'Développement' : 'Development',
+};
+const categoryLabel = allCategories.map((c) => categoryLabelMap[c] ?? c).join(' / ');
 ---
 
 <article

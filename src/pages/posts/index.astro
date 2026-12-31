@@ -93,6 +93,15 @@ const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags))].sort();
       >
         Outils de développement
       </button>
+      <button
+        type="button"
+        data-cat-btn="developpement"
+        class="cat-btn px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"
+        data-i18n-fr="Développement"
+        data-i18n-en="Development"
+      >
+        Développement
+      </button>
       {
         allTags.map((tag) => (
           <button

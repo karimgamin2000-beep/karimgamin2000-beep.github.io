@@ -13,8 +13,8 @@
 
 ## 2. Ton & Voix (« Direct et qualitatif »)
 - **Aller droit au but** : poser la thèse ou le constat dès les premières lignes. Pas d'introduction molle ni de « Dans le monde en constante évolution de la tech… ».
-- **Texte étoffé mais maîtrisé** : viser un texte suffisamment long et développé pour apporter de la vraie valeur et de la qualité, sans jamais rallonger artificiellement.
-- **Zéro blabla inutile** : chaque paragraphe doit apporter une idée, un fait, un exemple ou une règle actionnable. Couper tout remplissage.
+- **Texte étoffé et véritablement développé (zéro survol)** : chaque section numérotée (`## 1.`, `## 2.`, etc.) doit aller au bout de son idée avec de vrais paragraphes rédigés — pas juste deux lignes d'accroche suivies d'une liste à puces. Pour chaque point clé, expliquer le **pourquoi**, le **comment concret** (scénario terrain, exemple précis ou contre-exemple), la **limite ou tension** réelle, et la **conséquence pratique** pour le lecteur. Viser **1 200 à 2 200 mots** pour un article d'analyse (et davantage pour un tutoriel complet).
+- **Zéro blabla inutile** : chaque paragraphe doit apporter une idée, un fait, un exemple ou une règle actionnable. Couper tout remplissage. Densité ≠ brièveté superficielle : préférer la profondeur utile aux résumés pressés.
 - **Phrases nettes et percutantes** : privilégier les phrases courtes ou moyennes, actives, assumées.
 - **Pas de name-dropping répétitif** : ne pas citer un auteur à chaque paragraphe (« X dit que… », « Y explique que… »). S'approprier les idées dans le corps du texte, et regrouper les références proprement dans une section `### Sources` en fin d'article (ou une mention sobre et ponctuelle si nécessaire).
 
